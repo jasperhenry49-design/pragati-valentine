@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will You Be My Valentine? ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 40px;
+      border-radius: 20px;
+      max-width: 420px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+    .heart {
+      font-size: 3rem;
+      animation: beat 1s infinite;
+    }
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 25px;
+      background: white;
+      color: #ff4d6d;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    button:hover {
+      transform: scale(1.1);
+    }
+      .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .heart-fall {
+      position: absolute;
+      color: rgba(255,255,255,0.8);
+      font-size: 20px;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      from { transform: translateY(-10vh); }
+      to { transform: translateY(110vh); }
+    }
+
+    .no-btn {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+      margin-left: 10px;
+    }
+      .big-yes {
+      font-size: 4rem;
+      padding: 25px 50px;
+      border-radius: 60px;
+      background: white;
+      color: #ff2d55;
+      border: none;
+      cursor: pointer;
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 rgba(255,255,255,0.7); }
+      50% { transform: scale(1.15); box-shadow: 0 0 30px rgba(255,255,255,0.9); }
+      100% { transform: scale(1); box-shadow: 0 0 0 rgba(255,255,255,0.7); }
+    }
+      @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&display=swap');
+
+    .letter {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.4rem;
+      line-height: 1.8;
+      color: #fff;
+    }
+
+    .ring {
+      font-size: 3rem;
+      margin-top: 20px;
+      cursor: pointer;
+      animation: glow 1.5s infinite;
+    }
+    @keyframes glow {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+  <div class="card">
+    <audio id="bgMusic" autoplay loop>
+      <source src="kashish.mp3" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+    <div class="heart">❤️</div>
+    <h1>Hey Pragati ❤️</h1>
+    <p>
+      From the moment you came into my life,
+      everything became brighter, warmer, and happier.
+      This little website is just to remind you
+      how special you are to me.
+    </p>
+    <h2>Will you be my Valentine? 💕</h2>
+    <button onclick="sayYes()">YES 💖</button>
+    <button class="no-btn" onmouseover="runAway(this)" onclick="goToNoPage()">NO 🙈</button>
+  </div>
+
+  <script>
+    function sayYes() {
+      document.body.innerHTML = `
+        <div class="hearts"></div>
+        <div style="min-height:100vh; display:flex; align-items:center; justify-content:center; padding:30px;">
+          <div class="card">
+            <h1 style="font-size:3rem;">Pragati 💖</h1>
+            <p style="font-size:1.4rem;">You didn’t just say YES to Valentine’s…</p>
+            <p style="font-size:1.6rem;"><strong>You said YES to my heart ❤️</strong></p>
+            <p style="font-size:1.2rem;">Tap the letter below… there’s something I’ve been holding inside.</p>
+            <div class="ring" onclick="openLetter()">📜</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openLetter() {
+      document.body.innerHTML = `
+        <div class="hearts"></div>
+        <div style="min-height:100vh; display:flex; align-items:center; justify-content:center; padding:30px;">
+          <div class="card letter">
+            <p>My dearest Pragati,</p>
+            <p>I don’t know when it happened… but somewhere between your smile,
+            your voice, and the way you exist — you became my favorite feeling.</p>
+            <p>I don’t promise a perfect life.
+            But I promise a real one.
+            One where I choose you on easy days
+            and especially on hard ones.</p>
+            <p>I promise to hold your hand when you’re strong,
+            and hold you closer when you’re not.</p>
+            <p>You are not just my Valentine.
+            You are my calm, my chaos, my home.</p>
+            <p style="margin-top:20px;">One last thing…</p>
+            <div class="ring" onclick="proposal()">💍</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function proposal() {
+      document.body.innerHTML = `
+        <div class="hearts"></div>
+        <div style="min-height:100vh; display:flex; align-items:center; justify-content:center; text-align:center; padding:30px;">
+          <div class="card">
+            <h1 style="font-size:2.8rem;">Pragati…</h1>
+            <p style="font-size:1.5rem;">Not today.
+            Not tomorrow.</p>
+            <p style="font-size:1.6rem;"><strong>But one day…</strong></p>
+            <p style="font-size:1.4rem;">Will you marry me? 💍❤️</p>
+            <p style="opacity:0.9;">(This is just a promise waiting for its time.)</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function runAway(btn) {
+      const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+      btn.style.position = 'absolute';
+      btn.style.left = x + 'px';
+      btn.style.top = y + 'px';
+    }
+
+    function goToNoPage() {
+      document.body.innerHTML = `
+        <div class="hearts"></div>
+        <div style="min-height:100vh; display:flex; align-items:center; justify-content:center; text-align:center; padding:30px;">
+          <div class="card">
+            <h1 style="font-size:2.8rem;">Nice try, Pragati 😌❤️</h1>
+            <p style="font-size:1.2rem;">You clicked <strong>NO</strong>, so I made it easier for your heart.</p>
+            <p style="font-size:1.3rem;">Because some stories don’t accept no endings.
+            Some hearts already chose each other.</p>
+            <p style="font-size:1.15rem;">I don’t promise perfection.
+            I promise honesty, late-night talks, stupid jokes,
+            holding your hand when the world feels heavy,
+            and choosing you — every single day.</p>
+            <h2 style="margin-top:20px;">So let’s stop pretending… 💫</h2>
+            <button class="big-yes" onclick="sayYes()">YES 💖</button>
+            <p style="margin-top:15px; opacity:0.9;">(This button grows because my feelings already did.)</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // Falling hearts
+    const heartContainer = document.getElementById('hearts');
+    for (let i = 0; i < 40; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'heart-fall';
+      heart.innerHTML = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 3 + Math.random() * 5 + 's';
+      heart.style.fontSize = 16 + Math.random() * 24 + 'px';
+      heartContainer.appendChild(heart);
+    }
+  </script>
+</body>
+</html>
